@@ -485,7 +485,7 @@ Metadata-driven form engine that loads a question schema, builds sections and co
 
 **Caveats**
 - warning: `callback` is a field-level interaction hook, not the submit mechanism; submission is handed off through resultSourceId, and schemaCallback only overrides schema loading.
-- In `displayMode="view"`, `checklist`, `radio` and `select` parts carry `data-bc-readonly-choice` and have no outer rectangular frame, with an 8px horizontal inset and automatic height in both skins. Original checked, disabled checkboxes/radios remain visible inside `[data-bc-items]`; answers have a 6px gap and wrap beside the native control. Scoped `!important` rules suppress only the outer border, background and shadow against host input themes, including hover/focus. Answers never enter the floating `[data-bc-caption-title]`. A read-only `select` remains a label; `new`, `edit` and other read-only field types keep their existing styles.
+- In `displayMode="view"`, `checklist`, `radio` and `select` parts carry `data-bc-readonly-choice` and have framed answers matching text-field corners and minimum heights (35px in `default`, 40px in `template2`). They share an 8px horizontal inset, balanced vertical padding and automatic height. Original checked, disabled checkboxes/radios remain visible inside `[data-bc-items]`; answers have a 6px gap and wrap beside the native control. Host input themes can style the frame and background. Answers never enter the floating `[data-bc-caption-title]`. A read-only `select` remains a label; `new`, `edit` and other read-only field types keep their existing styles.
 - warning: The shipped TypeScript source uses skin values `default` and `template2`; the older `template1` label from the short reference does not match the code.
 - warning: `button` uses document.querySelectorAll globally, so a broad selector will bind every matching button on the page to this form.
 - warning: callback, schemaCallback and options are resolved with eval, so the referenced names must be global and explicit.
@@ -1078,7 +1078,7 @@ they are not command attributes.
 | `data-bc-item-icon-frame` | schema upload subsystem | Frame around the file icon/preview. |
 | `data-bc-item-title` | schema upload subsystem | File title or filename text. |
 | `data-bc-items` | schema select-list controls | Generic items wrapper used by list-like controls. |
-| `data-bc-readonly-choice` | schema read-only choice part | `checklist`, `radio` or `select`; scopes borderless answer styles to view mode. |
+| `data-bc-readonly-choice` | schema read-only choice part | `checklist`, `radio` or `select`; scopes framed answer styles to view mode. |
 | `data-bc-choice-text` | schema read-only checklist/radio item | Wrapping answer text beside the visible native checkbox/radio. |
 | `data-bc-keyword-verification` | validation and state | State/styling hook related to keyword verification layouts. |
 | `data-bc-lookup-select-value` | schema lookup subsystem | The lookup-side selector/input area. |

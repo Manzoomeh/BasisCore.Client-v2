@@ -2,17 +2,17 @@
 [data-bc-schema-main-container][data-bc-schema-skin] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-checkbox],
 [data-bc-schema-main-container][data-bc-schema-skin] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-radio],
 [data-bc-schema-main-container][data-bc-schema-skin] [data-bc-part][data-bc-readonly-choice] > label[data-bc-text-input] {
-  display: block;
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
   width: 100%;
   height: auto;
+  min-height: 35px;
   min-width: 0;
-  padding: 8px;
+  padding: 6px 8px;
   margin: 0;
-  /* Host themes use !important for input-like frames, including on hover/focus. */
-  border: 0 !important;
-  border-radius: 0;
-  box-shadow: none !important;
-  background: transparent !important;
+  border: 1px solid #c7d6db;
+  border-radius: 5px;
   color: #333;
   font-size: 12px;
   line-height: 1.75;
@@ -21,11 +21,13 @@
   text-align: start;
 }
 
-/* Single-part template2 questions already have an 8px title-to-answer gap. */
-[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-schema-info-part="1"] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-checkbox],
-[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-schema-info-part="1"] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-radio],
-[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-schema-info-part="1"] [data-bc-part][data-bc-readonly-choice] > label[data-bc-text-input] {
-  padding-block-start: 0;
+/* Match the skin's text-field frame while allowing multiple answers to grow. */
+[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-checkbox],
+[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-radio],
+[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-part][data-bc-readonly-choice] > label[data-bc-text-input] {
+  min-height: 40px;
+  padding-block: 8px;
+  border-radius: 4px;
 }
 
 [data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] {

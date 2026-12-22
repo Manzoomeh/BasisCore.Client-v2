@@ -11,6 +11,7 @@
       border: 1px solid #c8cccf !important;
       background-color: #fff !important;
       color: #68737c !important;
+      transition: none !important;
     }
     .choice-host-theme [data-sys-part-checkbox]:hover,
     .choice-host-theme [data-sys-input-text]:hover {
@@ -215,10 +216,17 @@
               t.equal(choices.length, 7, "only choice controls get the read-only presentation");
               for (const choice of choices) {
                 const style = getComputedStyle(choice);
-                t.equal(style.borderTopWidth, "0px", "read-only choices have no frame");
+                t.equal(style.borderTopWidth, "1px", "read-only choices retain a thin outer frame");
+                t.equal(style.borderTopLeftRadius, skin === "template2" ? "4px" : "5px", "frame corners match the skin's text fields");
+                t.equal(style.minHeight, skin === "template2" ? "40px" : "35px", "single-line height matches the skin's text fields");
+                t.equal(style.paddingTop, skin === "template2" ? "8px" : "6px", "answers have space above the native control");
+                t.equal(style.paddingBottom, style.paddingTop, "vertical padding is balanced");
                 t.equal(style.paddingInlineStart, "8px", "consistent logical indentation");
                 t.equal(style.color, "rgb(51, 51, 51)", "answers remain readable rather than disabled gray");
                 t.equal(style.lineHeight, "21px", "consistent line spacing for all choice types");
+                if (t.$$("[data-sys-text]", choice).length <= 1) {
+                  t.equal(choice.getBoundingClientRect().height, skin === "template2" ? 40 : 35, "single-line checklist, radio and select share the text-field height");
+                }
               }
               t.ok(t.$$("input", root).every((e) => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().width === 13 && e.checked && e.disabled), "original checked, disabled checkbox/radio controls stay visible");
               for (const list of lists) {
@@ -226,13 +234,13 @@
               }
               root.classList.add("choice-host-theme");
               for (const choice of choices) {
+                t.equal(getComputedStyle(choice).borderColor, "rgb(200, 204, 207)", "outer frame follows the host theme's input border color");
                 choice.tabIndex = -1;
                 choice.focus();
                 const style = getComputedStyle(choice);
-                t.equal(style.borderTopWidth, "0px", "host !important borders cannot restore the outer frame, even on focus");
-                t.equal(style.borderRightWidth, "0px", "host focus borders also stay absent on the sides");
-                t.equal(style.backgroundColor, "rgba(0, 0, 0, 0)", "outer container stays transparent with host theme");
-                t.equal(style.boxShadow, "none", "host focus shadow cannot recreate the frame");
+                t.equal(style.borderTopWidth, "3px", "host focus border styling remains available");
+                t.equal(style.borderRightWidth, "3px", "host focus styling also applies to the sides");
+                t.equal(style.backgroundColor, "rgb(255, 255, 255)", "outer container follows the host theme background");
                 choice.blur();
                 choice.removeAttribute("tabindex");
               }
