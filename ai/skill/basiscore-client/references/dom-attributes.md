@@ -48,7 +48,7 @@ they are not command attributes.
 | `data-bc-item-title` | schema upload subsystem | File title or filename text. |
 | `data-bc-items` | schema select-list controls | Generic items wrapper used by list-like controls. |
 | `data-bc-readonly-choice` | schema read-only choice part | `checklist`, `radio` or `select`; scopes borderless answer styles to view mode. |
-| `data-bc-choice-text` | schema read-only checklist/radio item | Wrapping answer text beside a checklist tick or plain radio answer text. |
+| `data-bc-choice-text` | schema read-only checklist/radio item | Wrapping answer text beside the visible native checkbox/radio. |
 | `data-bc-keyword-verification` | validation and state | State/styling hook related to keyword verification layouts. |
 | `data-bc-lookup-select-value` | schema lookup subsystem | The lookup-side selector/input area. |
 | `data-bc-lookup-set-value` | schema lookup subsystem | The region where the chosen lookup value is shown or assigned. |

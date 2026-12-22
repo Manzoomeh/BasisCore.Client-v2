@@ -8,10 +8,11 @@
   min-width: 0;
   padding: 8px;
   margin: 0;
-  border: 0;
+  /* Host themes use !important for input-like frames, including on hover/focus. */
+  border: 0 !important;
   border-radius: 0;
-  box-shadow: none;
-  background: transparent;
+  box-shadow: none !important;
+  background: transparent !important;
   color: #333;
   font-size: 12px;
   line-height: 1.75;
@@ -34,6 +35,10 @@
 }
 
 [data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: start;
   margin: 0;
   padding: 0;
   min-width: 0;
@@ -42,18 +47,12 @@
 }
 
 [data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] > input {
-  display: none;
-}
-
-[data-bc-part][data-bc-readonly-choice="checklist"] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] {
-  display: grid;
-  grid-template-columns: 1em minmax(0, 1fr);
-  column-gap: 6px;
-  align-items: start;
-}
-
-[data-bc-part][data-bc-readonly-choice="checklist"] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text]::before {
-  content: "\2713";
+  display: inline-block;
+  appearance: auto;
+  width: 13px;
+  height: 13px;
+  margin: 4px 0 0;
+  padding: 0;
 }
 
 [data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] > [data-bc-choice-text] {

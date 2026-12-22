@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <title>displaying saved answers</title>
   <link rel="stylesheet" href="/tests/harness/bc-test.css" />
+  <style>
+    /* Reproduce host theme rules that style choice containers like text inputs. */
+    .choice-host-theme [data-sys-part-checkbox],
+    .choice-host-theme [data-sys-input-text] {
+      border: 1px solid #c8cccf !important;
+      background-color: #fff !important;
+      color: #68737c !important;
+    }
+    .choice-host-theme [data-sys-part-checkbox]:hover,
+    .choice-host-theme [data-sys-input-text]:hover {
+      background: #eee !important;
+    }
+    .choice-host-theme [data-sys-part-checkbox]:focus,
+    .choice-host-theme [data-sys-input-text]:focus {
+      border: 3px solid #004b85 !important;
+      box-shadow: 0 0 4px #004b85 !important;
+    }
+  </style>
   <script src="/tests/harness/bc-test.js"></script>
   <!-- mock back end: one question schema, one saved answer, the list-form schema endpoint -->
   <script src="/tests/harness/mock/BasisCore_Mock_1.js"></script>
@@ -202,9 +220,22 @@
                 t.equal(style.color, "rgb(51, 51, 51)", "answers remain readable rather than disabled gray");
                 t.equal(style.lineHeight, "21px", "consistent line spacing for all choice types");
               }
-              t.ok(t.$$("input", root).every((e) => getComputedStyle(e).display === "none"), "native disabled inputs do not appear beside the answer");
-              t.equal(getComputedStyle(t.$("[data-bc-part-checkbox] [data-sys-text]", root), "::before").content, '"✓"', "checklist keeps a simple tick");
-              t.equal(getComputedStyle(t.$("[data-bc-part-radio] [data-sys-text]", root), "::before").content, "none", "radio is plain text");
+              t.ok(t.$$("input", root).every((e) => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().width === 13 && e.checked && e.disabled), "original checked, disabled checkbox/radio controls stay visible");
+              for (const list of lists) {
+                t.equal(getComputedStyle(t.$("[data-sys-text]", list), "::before").content, "none", "no replacement glyph hides the native control");
+              }
+              root.classList.add("choice-host-theme");
+              for (const choice of choices) {
+                choice.tabIndex = -1;
+                choice.focus();
+                const style = getComputedStyle(choice);
+                t.equal(style.borderTopWidth, "0px", "host !important borders cannot restore the outer frame, even on focus");
+                t.equal(style.borderRightWidth, "0px", "host focus borders also stay absent on the sides");
+                t.equal(style.backgroundColor, "rgba(0, 0, 0, 0)", "outer container stays transparent with host theme");
+                t.equal(style.boxShadow, "none", "host focus shadow cannot recreate the frame");
+                choice.blur();
+                choice.removeAttribute("tabindex");
+              }
               if (skin === "template2") {
                 for (const question of questions.slice(0, 3)) {
                   const title = t.$("[data-bc-title-container]", question).getBoundingClientRect();
@@ -231,19 +262,21 @@
                     const rect = item.getBoundingClientRect();
                     t.ok(rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1, "wrapped answers stay within the list height");
                     if (index) t.ok(Math.abs(rect.top - items[index - 1].getBoundingClientRect().bottom - 6) <= 1, "checklist answers keep a 6px gap without overlap");
-                    if (list.hasAttribute("data-bc-part-checkbox")) {
-                      const text = t.$("[data-bc-choice-text]", item).getBoundingClientRect();
-                      const inset = direction === "rtl" ? rect.right - text.right : text.left - rect.left;
-                      t.ok(Math.abs(inset - 18) <= 1, "all wrapped text stays in its own column beside the tick");
-                    }
+                    const text = t.$("[data-bc-choice-text]", item).getBoundingClientRect();
+                    const inset = direction === "rtl" ? rect.right - text.right : text.left - rect.left;
+                    t.ok(Math.abs(inset - 19) <= 1, "all wrapped text stays in its own column beside the native control");
                   });
                 }
               }
               texts.forEach((e, index) => { e.textContent = originalTexts[index]; });
               root.style.width = "";
+              root.classList.remove("choice-host-theme");
             } else {
               t.equal(t.$$("[data-bc-readonly-choice]", root).length, 0, "view styles cannot match editable parts");
               t.ok(checkInputs.every((e) => getComputedStyle(e).display !== "none"), "editable checklist inputs remain visible");
+              root.classList.add("choice-host-theme");
+              t.equal(getComputedStyle(t.$("[data-sys-part-checkbox]", questions[0])).borderTopWidth, "1px", "editable controls retain host theme borders");
+              root.classList.remove("choice-host-theme");
               t.equal(checkInputs.length, 3, "editable checklist retains all options");
               t.equal(radioInputs.length, 3, "editable radio retains all options");
               t.ok([...checkInputs, ...radioInputs].every((e) => !e.disabled));
