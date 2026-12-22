@@ -88,6 +88,8 @@ The `schema` command does not use CSS classes to identify what it renders. Every
 | `data-bc-part-radio` | `<div>` | radio control root |
 | `data-sys-part-checkbox` | both roots | shared styling of list controls |
 | `data-bc-items` | `<div>` | container of the generated items |
+| `data-bc-readonly-choice` = `checklist`, `radio` or `select` | `[data-bc-part]` wrapper, `view` only | scopes borderless, wrapping answer styles without affecting editable controls |
+| `data-bc-choice-text` | `<span>` in a read-only checklist/radio item | answer text; checklist text wraps in a separate column beside its decorative tick |
 | `data-bc-item` | `<div>` per item, `template2` radio | tab item wrapper |
 | `data-bc-part-radio-container` | `<div>`, `template2` radio | flex row holding the tab bar and the clear button |
 | `data-bc-part-radio-tab-container` | `<div>`, `template2` radio | tab bar; hides the real radio inputs |

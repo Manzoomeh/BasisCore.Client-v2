@@ -144,7 +144,7 @@ Sub-schema containers differ: `checklist` has one `[data-bc-sm-sub-schema-contai
 
 `RadioListTypeTemplate2` renders the items as a segmented tab bar (`[data-bc-part-radio-tab-container]`, one `<label data-bc-part-radio-tab-button>` per item, a sliding `[data-bc-part-radio-tab-active]` marker moved with `translateX`). Items with `id <= 0` are dropped. A clear button `[data-bc-btn-cross]` unchecks the selection; it is removed when `validations.required` is true. The real radio inputs are hidden by CSS and the value model is the same as the default skin.
 
-Read-only variants (`ReadonlyCheckListType`, `ReadonlyRadioType`) render only the items present in the saved answer, as checked and disabled inputs with the item text.
+Read-only variants (`ReadonlyCheckListType`, `ReadonlyRadioType`) render only the items present in the saved answer. Checked, disabled inputs remain in the DOM but the bundled stylesheet hides them: checklists show a simple tick per answer, while radio and select answers show plain text. All three choice types use a borderless layout with an 8px horizontal inset and automatic height in both skins. Checklist answers have a 6px gap and long text wraps in a separate column beside the tick. The styling marker `data-bc-readonly-choice` is set only on these read-only parts, leaving `new` and `edit` controls unchanged. See [Displaying saved answers](displaying-answers.md).
 
 ### `autocomplete`, `simpleautocomplete`, `reference`, `simplereference`, `lookup`
 

@@ -193,7 +193,57 @@
               t.deepEqual(callbacks.map((p) => p.value.id), [5, 6], "callback still runs once per selected item");
               t.click(`#save-${id}`);
               t.ok(t.source(`${id}.result`) == null, "view does not submit");
+              const choices = t.$$("[data-bc-readonly-choice] > [data-bc-part-checkbox], [data-bc-readonly-choice] > [data-bc-part-radio], [data-bc-readonly-choice] > label[data-bc-text-input]", root);
+              t.equal(choices.length, 7, "only choice controls get the read-only presentation");
+              for (const choice of choices) {
+                const style = getComputedStyle(choice);
+                t.equal(style.borderTopWidth, "0px", "read-only choices have no frame");
+                t.equal(style.paddingInlineStart, "8px", "consistent logical indentation");
+                t.equal(style.color, "rgb(51, 51, 51)", "answers remain readable rather than disabled gray");
+                t.equal(style.lineHeight, "21px", "consistent line spacing for all choice types");
+              }
+              t.ok(t.$$("input", root).every((e) => getComputedStyle(e).display === "none"), "native disabled inputs do not appear beside the answer");
+              t.equal(getComputedStyle(t.$("[data-bc-part-checkbox] [data-sys-text]", root), "::before").content, '"✓"', "checklist keeps a simple tick");
+              t.equal(getComputedStyle(t.$("[data-bc-part-radio] [data-sys-text]", root), "::before").content, "none", "radio is plain text");
+              if (skin === "template2") {
+                for (const question of questions.slice(0, 3)) {
+                  const title = t.$("[data-bc-title-container]", question).getBoundingClientRect();
+                  const choice = t.$("[data-bc-readonly-choice] > :is([data-bc-part-checkbox], [data-bc-part-radio], label)", question).getBoundingClientRect();
+                  t.ok(Math.abs(choice.top - title.bottom - 8) <= 1, "single-part answers start 8px below the title");
+                }
+              }
+              // Exercise wrapping in the rendered controls without changing saved answers.
+              const longText = "پاسخ طولانی برای بررسی خوانایی و فاصله خطوط در نمایش چند گزینه ".repeat(4) + "LongUnbrokenValue".repeat(8);
+              const texts = t.$$("[data-bc-choice-text], [data-bc-readonly-choice] > label", root);
+              const originalTexts = texts.map((e) => e.textContent);
+              texts.forEach((e) => { e.textContent = longText; });
+              // The default skin reserves a 300px title column; keep it while narrowing its answer column.
+              for (const width of skin === "default" ? [900, 620] : [800, 320]) {
+                root.style.width = `${width}px`;
+                for (const choice of choices) {
+                  t.ok(choice.scrollWidth <= choice.clientWidth + 1, "long words do not overflow the available answer width");
+                  t.ok(choice.getBoundingClientRect().height > 42, "answer height grows for wrapped lines");
+                }
+                for (const list of lists) {
+                  const bounds = list.getBoundingClientRect();
+                  const items = t.$$("[data-bc-items] > [data-sys-text]", list);
+                  items.forEach((item, index) => {
+                    const rect = item.getBoundingClientRect();
+                    t.ok(rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1, "wrapped answers stay within the list height");
+                    if (index) t.ok(Math.abs(rect.top - items[index - 1].getBoundingClientRect().bottom - 6) <= 1, "checklist answers keep a 6px gap without overlap");
+                    if (list.hasAttribute("data-bc-part-checkbox")) {
+                      const text = t.$("[data-bc-choice-text]", item).getBoundingClientRect();
+                      const inset = direction === "rtl" ? rect.right - text.right : text.left - rect.left;
+                      t.ok(Math.abs(inset - 18) <= 1, "all wrapped text stays in its own column beside the tick");
+                    }
+                  });
+                }
+              }
+              texts.forEach((e, index) => { e.textContent = originalTexts[index]; });
+              root.style.width = "";
             } else {
+              t.equal(t.$$("[data-bc-readonly-choice]", root).length, 0, "view styles cannot match editable parts");
+              t.ok(checkInputs.every((e) => getComputedStyle(e).display !== "none"), "editable checklist inputs remain visible");
               t.equal(checkInputs.length, 3, "editable checklist retains all options");
               t.equal(radioInputs.length, 3, "editable radio retains all options");
               t.ok([...checkInputs, ...radioInputs].every((e) => !e.disabled));
@@ -221,6 +271,7 @@
       await t.waitFor(() => t.$$("#view-form [data-bc-question]"), (q) => q.length === 2);
       t.deepEqual(t.$$("#view-form [data-bc-question-title]").map((e) => t.text(e)), ["Web site", "Voltage"], "Notes has no property and is skipped");
       t.equal(t.text(t.$("#view-form label[data-bc-text-input]")), "http://www.basiscore.com", "a text part becomes a label");
+      t.equal(getComputedStyle(t.$("#view-form label[data-bc-text-input]")).borderTopWidth, "1px", "read-only text styling is unchanged");
       t.equal(t.$$("#view-form input[data-bc-text-input], #view-form textarea").length, 0, "no editable controls");
       const checks = t.$$("#view-form [data-bc-part-checkbox] input");
       t.equal(checks.length, 2, "the checklist renders only the selected items");

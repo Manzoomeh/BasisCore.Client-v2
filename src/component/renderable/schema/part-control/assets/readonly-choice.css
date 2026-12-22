@@ -1,0 +1,62 @@
+/* Only read-only choice parts receive this marker. Editable controls keep their skin. */
+[data-bc-schema-main-container][data-bc-schema-skin] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-checkbox],
+[data-bc-schema-main-container][data-bc-schema-skin] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-radio],
+[data-bc-schema-main-container][data-bc-schema-skin] [data-bc-part][data-bc-readonly-choice] > label[data-bc-text-input] {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  padding: 8px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+/* Single-part template2 questions already have an 8px title-to-answer gap. */
+[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-schema-info-part="1"] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-checkbox],
+[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-schema-info-part="1"] [data-bc-part][data-bc-readonly-choice] > [data-bc-part-radio],
+[data-bc-schema-main-container][data-bc-schema-skin="template2"] [data-bc-schema-info-part="1"] [data-bc-part][data-bc-readonly-choice] > label[data-bc-text-input] {
+  padding-block-start: 0;
+}
+
+[data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+[data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: inherit;
+  line-height: inherit;
+}
+
+[data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] > input {
+  display: none;
+}
+
+[data-bc-part][data-bc-readonly-choice="checklist"] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: start;
+}
+
+[data-bc-part][data-bc-readonly-choice="checklist"] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text]::before {
+  content: "\2713";
+}
+
+[data-bc-part][data-bc-readonly-choice] > [data-sys-part-checkbox] > [data-bc-items] > [data-sys-text] > [data-bc-choice-text] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

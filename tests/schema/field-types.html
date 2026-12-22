@@ -553,6 +553,11 @@
       const color = ctl("Color", "input[type=color][disabled]");
       t.equal(color.value, "#00ff00");
       t.equal(t.text(ctl("Select", "label[data-bc-text-input]")), "HP", "the selected item text");
+      for (const [title, type] of [["Select", "select"], ["Checklist", "checklist"], ["Radio", "radio"]]) {
+        const part = question("#view-form", title).querySelector("[data-bc-part]");
+        t.equal(part.getAttribute("data-bc-readonly-choice"), type, "only read-only choice parts get the presentation marker");
+      }
+      t.equal(ctl("Text", "[data-bc-part]").hasAttribute("data-bc-readonly-choice"), false, "other read-only fields retain their styles");
       const checks = Array.from(question("#view-form", "Checklist").querySelectorAll("input"));
       t.deepEqual(checks.map((c) => [c.type, c.checked, c.disabled]), [["checkbox", true, true], ["checkbox", true, true]]);
       t.deepEqual(Array.from(question("#view-form", "Checklist").querySelectorAll("[data-bc-part-checkbox] [data-sys-text]")).map((e) => t.text(e)), ["220", "R1"]);

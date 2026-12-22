@@ -485,7 +485,7 @@ Metadata-driven form engine that loads a question schema, builds sections and co
 
 **Caveats**
 - warning: `callback` is a field-level interaction hook, not the submit mechanism; submission is handed off through resultSourceId, and schemaCallback only overrides schema loading.
-- In `displayMode="view"`, selected `checklist` and `radio` items are checked and disabled inside `[data-bc-items]` in both skins. They do not belong in the floating `[data-bc-caption-title]` of `template2`. A read-only `select` remains a label; `new` and `edit` keep their editable controls.
+- In `displayMode="view"`, `checklist`, `radio` and `select` parts carry `data-bc-readonly-choice` and display borderless answers with an 8px horizontal inset and automatic height in both skins. Checklists show one tick per answer with a 6px gap; radio and select show plain text. Checked, disabled list inputs remain inside `[data-bc-items]` but are hidden by CSS. Answer text wraps beside the tick, not underneath it, and never enters the floating `[data-bc-caption-title]`. A read-only `select` remains a label; `new`, `edit` and other read-only field types keep their existing styles.
 - warning: The shipped TypeScript source uses skin values `default` and `template2`; the older `template1` label from the short reference does not match the code.
 - warning: `button` uses document.querySelectorAll globally, so a broad selector will bind every matching button on the page to this form.
 - warning: callback, schemaCallback and options are resolved with eval, so the referenced names must be global and explicit.
@@ -1078,6 +1078,8 @@ they are not command attributes.
 | `data-bc-item-icon-frame` | schema upload subsystem | Frame around the file icon/preview. |
 | `data-bc-item-title` | schema upload subsystem | File title or filename text. |
 | `data-bc-items` | schema select-list controls | Generic items wrapper used by list-like controls. |
+| `data-bc-readonly-choice` | schema read-only choice part | `checklist`, `radio` or `select`; scopes borderless answer styles to view mode. |
+| `data-bc-choice-text` | schema read-only checklist/radio item | Wrapping answer text beside a checklist tick or plain radio answer text. |
 | `data-bc-keyword-verification` | validation and state | State/styling hook related to keyword verification layouts. |
 | `data-bc-lookup-select-value` | schema lookup subsystem | The lookup-side selector/input area. |
 | `data-bc-lookup-set-value` | schema lookup subsystem | The region where the chosen lookup value is shown or assigned. |
