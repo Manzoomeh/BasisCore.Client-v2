@@ -30,7 +30,7 @@ def read_skill() -> tuple[str, str]:
 
 
 def reference_text() -> str:
-    parts = ["# BasisCore client — full reference (v2.39.6)",
+    parts = ["# BasisCore client — full reference (v2.39.9)",
              "",
              "Attribute tables, binding rules, built-in sources, merge strategies and DOM markers."]
     for name in REFERENCES:

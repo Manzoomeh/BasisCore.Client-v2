@@ -2,7 +2,7 @@
 applyTo: "**/*.html,**/*.htm,**/*.bc,**/*.inc"
 ---
 
-# BasisCore client — BasisCore.js v2.39.6
+# BasisCore client — BasisCore.js v2.39.9
 
 The browser library renders `<basis>` commands in the page. It shares the token syntax with the
 server-side BasisCore engine but is a **separate runtime** with its own command set and its own

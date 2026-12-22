@@ -383,6 +383,14 @@
       });
     });
 
+    bcTest.test("read-only choice markers do not appear on editable controls", async (t) => {
+      await waitForm(t, "#markers-form");
+      await waitForm(t, "#t2-form");
+      for (const root of ["#markers-form", "#t2-form"]) {
+        t.equal(t.$$(root + " [data-bc-readonly-choice], " + root + " [data-bc-choice-text]").length, 0);
+      }
+    });
+
     bcTest.test("data-bc-init is set on a bound element once its listeners are attached", async (t) => {
       const el = await t.waitFor(() => t.$("#bound[data-bc-init]"));
       t.equal(el.getAttribute("data-bc-init"), "");

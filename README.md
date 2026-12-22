@@ -17,7 +17,7 @@ and re-renders only what depends on data that changed. No build step, no framewo
 - **Plain HTML inputs publish data** with one attribute (`bc-triggers`), with no event wiring.
 - **Client-side SQL** over loaded data, powered by AlaSQL: filter, sort, join.
 
-This repository is version **2.39.6** of the client (`npm` package `basiscore`). It is written in
+This repository is version **2.39.9** of the client (`npm` package `basiscore`). It is written in
 TypeScript and bundled with webpack. The complete developer reference is in [`docs/`](docs/README.md).
 
 ## Features
@@ -646,7 +646,6 @@ Found while verifying this README against the source and the published bundle:
 | `cms.cms` date values use a zero-based month and the day of the week (`getMonth()`, `getDay()`) | `[##cms.cms.date##]` shows e.g. `2026/08/02` on 29 September 2026 | Format dates in JavaScript until fixed |
 | The web connection compares the verb case-sensitively | `"default.source.verb": "get"` sends a GET with a body, which the browser rejects | Write verbs in upper case: `"GET"` |
 | An unset `default.dmnid` is sent as the text `null` | The server receives `dmnid=null` | Set `default.dmnid`, or treat `null` as empty on the server |
-| The console banner says `2.39.7` | Cosmetic; the package version is 2.39.6 | — |
 | `view` never renders its level 2 faces (render-cache collision) | Group headers appear with empty `@child` slots | Group rows with `print` + `OnProcessing`, or nested `print` inside a `repeater` |
 | A text token re-rendered to an empty value throws `TypeError` | `[##x.y.value##]` without a fallback breaks when the source is cleared | Always add a fallback: `[##x.y.value|( )##]` |
 | A `{{ }}` block that awaits a source nobody has published stalls every command of the runtime | A `print` next to such a block never renders | Use `$bc.tryToGetSource('a.b')` with a `null` check, or publish the source first |

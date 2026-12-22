@@ -144,9 +144,9 @@ Every defect that can be reproduced in a headless browser is also a `bcTest.defe
 
 `default.dmnid` defaults to `""`; `HostOptions.getSetting` treats a falsy value as missing and returns the `null` default, and `dbsource` puts that into the request parameters. `URLSearchParams.append("dmnid", null)` serializes it as `dmnid=null`, and the stream providers serialize `"dmnid": null`. Set `default.dmnid` explicitly.
 
-### Console banner says 2.39.7
+### Console banner version
 
-`src/index.ts` prints `version:2.39.7` while `package.json` is `2.39.6`. There is no `$bc` property that exposes the version; rely on the package version.
+The banner and package version are synchronized at `2.39.9`. This fixes the earlier mismatch where `src/index.ts` printed `2.39.7` for package `2.39.6`. There is no `$bc` property that exposes the version; rely on the package version.
 
 ### `rest` connection provider is not implemented
 
