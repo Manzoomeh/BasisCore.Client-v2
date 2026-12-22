@@ -1,10 +1,10 @@
 ---
 name: basiscore-client
-description: Write and debug browser-side BasisCore — the BasisCore.js library (v2.39.6, npm package "basiscore") that renders `<basis>` commands in the page. Covers the `run="atclient"` activation rule, the 21 client commands (print, list, view, tree, chart, schema, schemalist, schemauploader, inlinesource, dbsource, api, cookie, call, group, repeater, callback, input, select, form, unknown-html, component), `[##source.member.column##]` tokens, `@column@` faces and `{{ }}` code blocks, sources and triggers, merge strategies, `bc-*` element binding, host configuration and connections, and the `data-bc-*` DOM markers. Use for "BasisCore.js", "basiscore client", "atclient", "$bc.setSource", "bc-triggers", "data-bc-", "why doesn't my basis command run", or any browser-rendered BasisCore task. Not for server-rendered `.bc` pages.
+description: Write and debug browser-side BasisCore — the BasisCore.js library (v2.39.9, npm package "basiscore") that renders `<basis>` commands in the page. Covers the `run="atclient"` activation rule, the 21 client commands (print, list, view, tree, chart, schema, schemalist, schemauploader, inlinesource, dbsource, api, cookie, call, group, repeater, callback, input, select, form, unknown-html, component), `[##source.member.column##]` tokens, `@column@` faces and `{{ }}` code blocks, sources and triggers, merge strategies, `bc-*` element binding, host configuration and connections, and the `data-bc-*` DOM markers. Use for "BasisCore.js", "basiscore client", "atclient", "$bc.setSource", "bc-triggers", "data-bc-", "why doesn't my basis command run", or any browser-rendered BasisCore task. Not for server-rendered `.bc` pages.
 license: MIT
 ---
 
-# BasisCore client — BasisCore.js v2.39.6
+# BasisCore client — BasisCore.js v2.39.9
 
 The browser library renders `<basis>` commands in the page. It shares the token syntax with the
 server-side BasisCore engine but is a **separate runtime** with its own command set and its own

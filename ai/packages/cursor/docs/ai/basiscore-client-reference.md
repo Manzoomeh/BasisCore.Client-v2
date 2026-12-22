@@ -1,4 +1,4 @@
-# BasisCore client — full reference (v2.39.6)
+# BasisCore client — full reference (v2.39.9)
 
 Attribute tables, binding rules, built-in sources, merge strategies and DOM markers.
 

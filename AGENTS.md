@@ -6,7 +6,7 @@ library it produces. Human contributors are welcome to read it too.
 ## What this repository is
 
 - **BasisCore Client** (`BasisCore.js`), the browser side of the BasisCore web programming
-  language. Version **2.39.6**, npm package `basiscore`, licence ISC.
+  language. Version **2.39.9**, npm package `basiscore`, licence ISC.
 - A page author writes `<basis core="…" run="atclient">` commands in plain HTML. The library
   loads data into named *sources*, binds it with `[##source.member.column##]` tokens, renders
   `<face>` templates, and re-renders only the commands that depend on a source that changed.
@@ -242,7 +242,6 @@ Documented in `docs/troubleshooting.md` (with source locations) and reproduced a
 - `cms.cms` date values use a zero-based month and the weekday instead of the day of the month.
 - `WebConnectionOptions.fetchAjax` compares the verb case-sensitively (see rule 11).
 - An unset `default.dmnid` is sent to the server as the text `null`.
-- The console banner prints `2.39.7` although the package version is `2.39.6`.
 - The `rest` connection provider is declared but every method throws.
 - `call` with `GET` sends no parameters (`file`, `pagesize` are dropped); use `POST`.
 - `view` never renders its level 2 faces (a render-cache collision); only the group headers appear.

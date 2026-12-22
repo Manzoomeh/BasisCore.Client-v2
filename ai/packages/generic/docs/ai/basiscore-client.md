@@ -1,4 +1,4 @@
-# BasisCore client — BasisCore.js v2.39.6
+# BasisCore client — BasisCore.js v2.39.9
 
 The browser library renders `<basis>` commands in the page. It shares the token syntax with the
 server-side BasisCore engine but is a **separate runtime** with its own command set and its own
@@ -137,7 +137,7 @@ and described with their source location in `docs/troubleshooting.md`.
 - Some documented behaviours are unverified in the source (listed in the reference below
   under "Documented gaps"). Check there before relying on them.
 
-# BasisCore client — full reference (v2.39.6)
+# BasisCore client — full reference (v2.39.9)
 
 Attribute tables, binding rules, built-in sources, merge strategies and DOM markers.
 

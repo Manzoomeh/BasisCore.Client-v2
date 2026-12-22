@@ -155,7 +155,7 @@
       Reproduces the symptoms of the quick reference in <code>docs/troubleshooting.md</code>, each
       with the documented console message or error and the documented fix, and the known defects of
       2.39.6 that can be observed in a headless browser (<code>cms.cms</code> dates, lower-case verb,
-      <code>dmnid=null</code>, the console banner, the <code>rest</code> provider, <code>call</code>
+      <code>dmnid=null</code>, the <code>rest</code> provider, <code>call</code>
       with <code>GET</code>, <code>events</code> logging, <code>bc-key</code>, <code>view</code> level 2,
       the text token <code>TypeError</code>, <code>setSource</code> before <code>run</code>,
       <code>level</code> on a <code>print</code> face, and several of the "other defects").
@@ -637,11 +637,14 @@
       t.match(cms.time2, /^\d{6}$/);
     });
 
-    bcTest.defect("known defect: the console banner says version:2.39.7 while package.json is 2.39.6", async (t) => {
+    bcTest.test("release version agrees across the console banner, package and lockfile", async (t) => {
       const bundle = await (await fetch("/dist/basiscore.js")).text();
-      t.match(bundle, /version:2\.39\.7/);
       const pkg = await (await fetch("/package.json")).json();
-      t.equal(pkg.version, "2.39.6");
+      const lock = await (await fetch("/package-lock.json")).json();
+      t.equal(pkg.version, "2.39.9");
+      t.ok(bundle.includes(`version:${pkg.version}`), "console banner matches the release version");
+      t.equal(lock.version, pkg.version);
+      t.equal(lock.packages[""].version, pkg.version);
       t.equal($bc.version, undefined, "no $bc property exposes the version");
     });
 
