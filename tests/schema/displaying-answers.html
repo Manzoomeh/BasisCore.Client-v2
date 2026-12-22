@@ -51,7 +51,36 @@
     BasisCoreMock.route({ url: "/schema/answers", method: "GET", response: () => envelope(answer1423330, "answer.data") });
   </script>
   <script>
-    const host = { sources: { "inline.object": [{ id: 1423330 }] } };
+    // Isolated fixtures for list layout across modes, skins and directions.
+    const listOptions = [{ id: 4, value: "110" }, { id: 5, value: "220" }, { id: 6, value: "R1" }];
+    const listSchema = {
+      schemaId: 1161, paramUrl: "/list-layout", schemaVersion: "1.1", lid: 1,
+      questions: [
+        { prpId: 55, title: "Checklist", parts: [{ part: 1, viewType: "checklist", fixValues: listOptions }] },
+        { prpId: 130605, title: "Radio", parts: [{ part: 1, viewType: "radio", fixValues: listOptions }] },
+        { prpId: 130601, title: "Select", parts: [{ part: 1, viewType: "select", fixValues: listOptions }] },
+        { prpId: 130602, title: "Repeated parts", multi: true, parts: [
+          { part: 1, caption: "Voltages", viewType: "checklist", fixValues: listOptions },
+          { part: 2, caption: "Phase", viewType: "radio", fixValues: listOptions }
+        ] }
+      ]
+    };
+    const listAnswer = {
+      usedForId: 1423330, schemaId: 1161, paramUrl: "/list-layout", schemaVersion: "1.1", lid: 1,
+      properties: [
+        { prpId: 55, answers: [{ id: 1, parts: [{ part: 1, values: [{ id: 11, value: 5 }, { id: 12, value: 6 }] }] }] },
+        { prpId: 130605, answers: [{ id: 2, parts: [{ part: 1, values: [{ id: 21, value: 5 }] }] }] },
+        { prpId: 130601, answers: [{ id: 3, parts: [{ part: 1, values: [{ id: 31, value: 6 }] }] }] },
+        { prpId: 130602, answers: [
+          { id: 4, parts: [{ part: 1, values: [{ id: 41, value: 5 }, { id: 42, value: 6 }] }, { part: 2, values: [{ id: 43, value: 5 }] }] },
+          { id: 5, parts: [{ part: 1, values: [{ id: 51, value: 4 }] }, { part: 2, values: [{ id: 52, value: 6 }] }] }
+        ] }
+      ]
+    };
+    async function loadListSchema() { return listSchema; }
+    const listCallbacks = [];
+    function onListValue(params) { listCallbacks.push(params); }
+    const host = { sources: { "inline.object": [{ id: 1423330 }], "list.answer": [listAnswer] } };
   </script>
   <script src="/dist/basiscore.js"></script>
 </head>
@@ -98,6 +127,26 @@
         <basis core="schemalist" run="atclient" datamembername="list.answers" schemaUrl="/schema/questions"></basis>
       </div>
     </section>
+    <section class="case" id="list-layout-matrix">
+      <h2>List controls across modes, skins and directions</h2>
+    </section>
+    <script>
+      for (const skin of ["default", "template2"]) {
+        for (const direction of ["rtl", "ltr"]) {
+          for (const mode of ["view", "new", "edit"]) {
+            const id = `lists-${skin}-${direction}-${mode}`;
+            const form = document.createElement("div");
+            form.id = id;
+            form.innerHTML = `<h3>${skin} / ${direction} / ${mode}</h3>
+              <button id="save-${id}">Save</button>
+              <basis core="schema" run="atclient" schemaCallback="loadListSchema"
+                datamembername="list.answer" displayMode="${mode}" skin="${skin}" direction="${direction}"
+                button="#save-${id}" resultSourceId="${id}.result" callback="onListValue"></basis>`;
+            document.getElementById("list-layout-matrix").appendChild(form);
+          }
+        }
+      }
+    </script>
   </main>
 
   <script>
@@ -111,6 +160,63 @@
   </script>
 
   <script>
+    for (const skin of ["default", "template2"]) {
+      for (const direction of ["rtl", "ltr"]) {
+        for (const mode of ["view", "new", "edit"]) {
+          bcTest.test(`list controls: ${skin}, ${direction}, ${mode}`, async (t) => {
+            const id = `lists-${skin}-${direction}-${mode}`;
+            const root = document.getElementById(id);
+            const questions = await t.waitFor(() => t.$$("[data-bc-question]", root), (q) => q.length === 4);
+            const checkInputs = t.$$("input[type=checkbox]", questions[0]);
+            const radioInputs = t.$$("input[type=radio]", questions[1]);
+            if (mode === "view") {
+              t.equal(checkInputs.length, 2, "only selected checklist items are shown");
+              t.equal(radioInputs.length, 1, "only the selected radio item is shown");
+              t.ok([...checkInputs, ...radioInputs].every((e) => e.checked && e.disabled));
+              t.equal(t.text(t.$("label[data-bc-text-input]", questions[2])), "R1", "select keeps its read-only label");
+              t.equal(t.$$("[data-bc-caption-title] input", root).length, 0, "answers never enter floating captions");
+              const lists = t.$$("[data-bc-part-checkbox], [data-bc-part-radio]", root);
+              t.deepEqual(lists.map((e) => t.$$("[data-bc-items] > [data-sys-text]", e).map((i) => t.text(i))),
+                [["220", "R1"], ["220"], ["220", "R1"], ["220"], ["110"], ["R1"]], "each answer stays in its own list, including repeated multipart rows");
+              for (const list of lists) {
+                const bounds = list.getBoundingClientRect();
+                t.ok(bounds.height > 0, "the list reserves space for its answers");
+                for (const item of t.$$("[data-sys-text]", list)) {
+                  const rect = item.getBoundingClientRect();
+                  t.ok(rect.height > 0 && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1, "answer remains inside its control");
+                }
+              }
+              if (skin === "template2") {
+                t.deepEqual(t.$$("[data-bc-caption-title] span", questions[3]).map((e) => t.text(e)), ["Voltages", "Phase", "Voltages", "Phase"], "multipart captions remain intact");
+              }
+              const callbacks = listCallbacks.filter((p) => root.contains(p.element) && p.prpId === 55);
+              t.deepEqual(callbacks.map((p) => p.value.id), [5, 6], "callback still runs once per selected item");
+              t.click(`#save-${id}`);
+              t.ok(t.source(`${id}.result`) == null, "view does not submit");
+            } else {
+              t.equal(checkInputs.length, 3, "editable checklist retains all options");
+              t.equal(radioInputs.length, 3, "editable radio retains all options");
+              t.ok([...checkInputs, ...radioInputs].every((e) => !e.disabled));
+              t.deepEqual(checkInputs.map((e) => e.checked), mode === "edit" ? [false, true, true] : [false, false, false]);
+              t.deepEqual(radioInputs.map((e) => e.checked), mode === "edit" ? [false, true, false] : [false, false, false]);
+              const select = t.$("select", questions[2]);
+              t.equal(select.value, mode === "edit" ? "6" : "4");
+              checkInputs[0].click();
+              if (skin === "template2") t.click(t.$("[data-bc-part-radio-tab-button]", questions[1]));
+              else radioInputs[0].click();
+              t.ok(checkInputs[0].checked && radioInputs[0].checked, "editable options still respond to clicks");
+              t.setValue(select, "5", ["change"]);
+              t.click(`#save-${id}`);
+              const result = await t.waitForSource(`${id}.result`);
+              t.ok(result.rows[0].properties.some((p) => p.propId === 55), "checklist changes are submitted");
+              t.ok(result.rows[0].properties.some((p) => p.propId === 130605), "radio changes are submitted");
+              t.ok(result.rows[0].properties.some((p) => p.propId === 130601), "select changes are submitted");
+            }
+          });
+        }
+      }
+    }
+
     bcTest.test("view mode renders the answered questions as read-only controls and skips the unanswered one", async (t) => {
       await t.waitFor(() => t.$$("#view-form [data-bc-question]"), (q) => q.length === 2);
       t.deepEqual(t.$$("#view-form [data-bc-question-title]").map((e) => t.text(e)), ["Web site", "Voltage"], "Notes has no property and is skipped");

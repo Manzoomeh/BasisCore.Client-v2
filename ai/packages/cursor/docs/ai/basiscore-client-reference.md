@@ -346,6 +346,7 @@ Metadata-driven form engine that loads a question schema, builds sections and co
 
 **Caveats**
 - warning: `callback` is a field-level interaction hook, not the submit mechanism; submission is handed off through resultSourceId, and schemaCallback only overrides schema loading.
+- In `displayMode="view"`, selected `checklist` and `radio` items are checked and disabled inside `[data-bc-items]` in both skins. They do not belong in the floating `[data-bc-caption-title]` of `template2`. A read-only `select` remains a label; `new` and `edit` keep their editable controls.
 - warning: The shipped TypeScript source uses skin values `default` and `template2`; the older `template1` label from the short reference does not match the code.
 - warning: `button` uses document.querySelectorAll globally, so a broad selector will bind every matching button on the page to this form.
 - warning: callback, schemaCallback and options are resolved with eval, so the referenced names must be global and explicit.

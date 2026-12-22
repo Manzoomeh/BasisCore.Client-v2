@@ -17,7 +17,7 @@ export default abstract class ReadonlySelectListType extends ReadOnlyListBaseTyp
       if (this.answer?.values.find((x) => x.value == item.id)) {
         const newTemplate = this.itemLayout.replace("@title", item.value ?? null);
         const template = Util.parse(newTemplate).querySelector("div");
-        this.element.querySelector("div").appendChild(template);
+        this.element.querySelector("[data-bc-items]").appendChild(template);
         if (this.owner.options.callback) {
           const param: IEditParams = {
             element: this.element,

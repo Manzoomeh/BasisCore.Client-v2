@@ -43,6 +43,7 @@ A `dbsource` member or a `host.sources` entry works the same way as long as the 
 ```
 
 - `QuestionPartFactory` picks the read-only control for every `viewType` ([Field types](field-types.md)): text parts become `<label data-bc-text-input>`, a select becomes a label with the chosen item's text, a checklist renders only the selected items, checked and disabled, `upload`/`blob` parts render their download list.
+- Read-only `checklist` and `radio` items render inside the control's `[data-bc-items]` container in both `default` and `template2` skins. In `template2`, `[data-bc-caption-title]` contains only the part caption; answers remain in the normal layout flow, including repeated multipart answers. This layout does not change `new` or `edit` controls or the read-only `select` label.
 - Questions that have **no property in the answer are skipped**; the output is not a read-only mirror of the full schema.
 - No add/remove buttons and no submit wiring: `button` and `resultSourceId` are ignored.
 - `callback` (evaluated with `eval`) is called once per rendered value with `{ element, prpId, typeId, value }`; use it to turn a label into a link or to format a value. It is not a submit hook.
